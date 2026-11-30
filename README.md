@@ -115,6 +115,10 @@ services:
       # server. Repeat queries still group; domain labels and the DOMAIN toggle go away.
       # HIDE_DOMAIN: "true"
 
+      # Optional: "true" adds an EDITOR slot to the ship picker for drawing your own
+      # ships. They are saved in the data volume below.
+      # SHIP_EDITOR: "true"
+
       # Optional: how much goes in the container log: info (default), debug, warning, or error
       # LOG_LEVEL: info
 
@@ -260,6 +264,8 @@ Seven ships are selectable from the HUD: **Protector** (NSEA Protector, default)
 
 <img width="388" alt="Ship selector" src="https://raw.githubusercontent.com/m00grin/ph-intercept/main/docs/ships.png" />
 
+With `SHIP_EDITOR=true`, the selector also has an **EDITOR** slot. It opens a pixel editor where you draw a ship nose-up, mark where its side guns, nose shot, and engine flares sit, and give it a name and its own speech-bubble lines. Left-click draws or places, right-click erases or removes, and hovering a tool explains it. Saved ships (up to 12) join the selector after the stock ships and fly the same way; the first one parks in the carrier's spare bay.
+
 ---
 
 ## The HUD
@@ -345,6 +351,7 @@ All configuration is via environment variables in `compose.yaml`.
 | `READ_ONLY` | `false` | Set to `true` for a wall display or a page others can open: the server refuses every request that changes something (blocking toggle, list update, 2-player mode) with HTTP 403, and the HUD disables or hides those controls. Status and stats stay visible. |
 | `HIDE_CLIENT` | `false` | Set to `true` to drop the client name or IP from every query before it is sent to the browser. The in-app `CLIENT` toggle is hidden. |
 | `HIDE_DOMAIN` | `false` | Set to `true` to replace every domain with an opaque token before it is sent to the browser (HMAC-SHA256 with a random key generated at each start, so tokens can't be looked up from a list of common domains). Repeat queries still group into tiers; domain labels, the letter fragments on a kill, and the in-app `DOMAIN` toggle are left out. |
+| `SHIP_EDITOR` | `false` | Set to `true` to add an **EDITOR** slot to the ship picker, which opens an in-app editor for drawing your own ships (see [The ship](#the-ship)). Ships are saved in `/app/data`, so keep the data volume. With `READ_ONLY`, saved ships still fly but the editor is hidden. |
 | `IGNORE_DOMAINS` | _(unset)_ | Comma-separated regex patterns. Domains that match spawn no ships, on both sides. Case-insensitive; escape literal dots (`\.local$`). Example: `.*\.local$,.*\.internal$` |
 | `IGNORE_CLIENTS` | _(unset)_ | Comma-separated regex patterns, matched against the client name and IP. Queries from matching clients spawn no ships, on both sides. Case-insensitive; escape literal dots (`^192\.168\.1\.99$`). Example: `^uptime-kuma$,^10\.0\.0\.5$` |
 | `BLOCKER_IGNORE_DOMAINS`, `BLOCKER_IGNORE_CLIENTS` | _(unset)_ | Same, for player 1's side only. `BLOCKER2_IGNORE_*` for player 2's. |

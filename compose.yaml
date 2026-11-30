@@ -72,6 +72,10 @@ services:
       # server. Repeat queries still group; domain labels and the DOMAIN toggle go away.
       # HIDE_DOMAIN: "true"
 
+      # Optional: "true" adds an EDITOR slot to the ship picker for drawing your own
+      # ships. They are saved in the data volume below.
+      # SHIP_EDITOR: "true"
+
       # Optional: how much goes in the container log: info (default), debug, warning, or error
       # LOG_LEVEL: info
 
